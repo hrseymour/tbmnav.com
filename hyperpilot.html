@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How It Was Recorded | TBMNav</title>
+<meta name="description" content="How HyperPilot, an adaptive steering controller for shield TBMs developed with Fujita Corporation, produced the records.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&amp;family=Inter:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="#f2f4f6" stroke-width="2"/><circle cx="16.5" cy="6.4" r="1.9" fill="#f2f4f6"/><circle cx="20.5" cy="9.3" r="1.9" fill="#f2f4f6"/><circle cx="22.0" cy="14.0" r="1.9" fill="#f2f4f6"/><circle cx="20.5" cy="18.7" r="1.9" fill="#e8251a"/><circle cx="16.5" cy="21.6" r="1.9" fill="#e8251a"/><circle cx="11.5" cy="21.6" r="1.9" fill="#e8251a"/><circle cx="7.5" cy="18.7" r="1.9" fill="#e8251a"/><circle cx="6.0" cy="14.0" r="1.9" fill="#f2f4f6"/><circle cx="7.5" cy="9.3" r="1.9" fill="#f2f4f6"/><circle cx="11.5" cy="6.4" r="1.9" fill="#f2f4f6"/></svg>TBMNav</a><nav class="nav" aria-label="Main"><a href="data.html">Data</a><a href="hyperpilot.html" aria-current="page">HyperPilot</a><a href="applications.html">Applications</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main>
+<section class="band steel">
+<div class="wrap cols mid">
+<div>
+<h1>How the data was recorded</h1>
+<p class="lede">HyperPilot is the software that produced these records: an adaptive steering controller for shield TBMs, written by Harlan Seymour and developed with Fujita Corporation.</p>
+<p>The software is not offered here. This page explains how it worked so you can judge the data.</p>
+</div>
+<figure>
+<img src="img/hyperpilot-tbm.jpg" width="593" height="521" alt="HyperPilot dig status window shown over a photograph of a shield tunnelling machine">
+<figcaption>HyperPilot's dig status window and a shield machine, from 1990s product literature.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>One decision every 5 to 10 seconds</h2>
+<p>HyperPilot ran as an adaptive control loop. Each cycle read the sensors, decided which jacks to push with, and wrote that pattern back to the machine. Because its decisions drew on the recent history of the dig, it adapted to changing ground, curvature and machine handling.</p>
+<ol class="loop">
+<li><h3>Read sensors</h3><p>Position, attitude, ram strokes, speed and thrust. Implausible readings were rejected before use.</p></li>
+<li><h3>Analytical system</h3><p>Statistics and control theory over the last 20 to 50 m estimate soil reactivity, machine bias, movement bias and slip, then compute the torque needed to converge smoothly on the planned path.</p></li>
+<li class="hot"><h3>Expert system</h3><p>Over a hundred rules check and adjust that torque, add push when the machine fails to turn, protect sewer grades, and warn the operator to take over when limits are exceeded.</p></li>
+<li><h3>Set jacks</h3><p>The torque becomes an ON/OFF pattern across the jacks, held steady by smoothing filters for 25 seconds to several minutes.</p></li>
+</ol>
+<p class="back">Then the machine advances and the cycle repeats.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap cols">
+<div>
+<h2>Three operating modes</h2>
+<ul>
+<li><b>Manual:</b> HyperPilot suggests a jack pattern; the operator sets the jacks.</li>
+<li><b>Sub-automatic:</b> the operator dials in a target yaw and pitch; HyperPilot sets the jacks.</li>
+<li><b>Automatic:</b> HyperPilot plans the path back to the line and sets the jacks.</li>
+</ul>
+<p>Each record carries its mode, so human-steered and machine-steered stretches can be separated. HyperPilot typically needed 20 to 30 m of data before taking over fully, which matched the usual 2 to 3 days of manual pre-excavation.</p>
+</div>
+<div>
+<h2>Track record</h2>
+<div class="tbl">
+<table>
+<tbody>
+<tr><td>Complete tunnels</td><td class="n">40+, in Japan</td></tr>
+<tr><td>Accuracy, straight or gentle curves</td><td class="n">typically ±10 mm</td></tr>
+<tr><td>Accuracy, tighter curves</td><td class="n">typically ±30 mm</td></tr>
+<tr><td>Tightest curve radius</td><td class="n">10 m, articulated</td></tr>
+<tr><td>Shield types</td><td class="n">slurry and EPB</td></tr>
+<tr><td>Jacks supported</td><td class="n">4 to 32</td></tr>
+<tr><td>Shield diameter supported</td><td class="n">1 to 15 m</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band steel">
+<div class="wrap cols">
+<div>
+<h2>Developed with Fujita</h2>
+<p>HyperPilot was the steering module of the HyperShield system for monitoring and automatic control of shield TBMs, developed with <a href="https://www.fujita.com/">Fujita Corporation</a>, one of Japan's major general contractors. It won Fujita's 1990 presidential prize for technical excellence.</p>
+<p>Site managers ran it continuously and unattended, an early step toward tunnelling with no workers in the tunnel.</p>
+</div>
+<div>
+<div class="callout">
+<p>Fujita researchers K. Sato, K. Sekiya and K. Higaki described the system at the 1993 International Symposium on Automation and Robotics in Construction.</p>
+<p><a href="https://www.iaarc.org/publications/fulltext/Hyper-shield_system_achieves_automate_excavation.PDF">"Hyper-shield system achieves automate excavation", ISARC 1993 (PDF)</a></p>
+</div>
+<p class="note" style="margin-top:16px">Harlan Seymour wrote HyperPilot and the code that archived its records. <a href="licensing.html#about">More about him</a>.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="band foot"><div class="wrap">
+<div><p><strong>TBMNav</strong></p><p>Historical shield TBM steering data for machine learning, licensed by Harlan Seymour.</p></div>
+<div><p><strong>Contact</strong></p><p>Harlan Seymour, Reno, Nevada</p><p><a href="mailto:hrseymour@gmail.com">hrseymour@gmail.com</a></p><p><a href="tel:+16505331462">+1 650-533-1462</a></p><p><a href="https://www.linkedin.com/in/harlanseymour">LinkedIn</a></p></div>
+<div><p>© 2026 Harlan Seymour.</p><p>Fujita Corporation and project names are used for identification only.</p></div>
+</div></footer>
+</body>
+</html>

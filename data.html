@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Data | TBMNav</title>
+<meta name="description" content="Fields, sensor precision, per-tunnel configuration and the documented project list for the HyperPilot shield TBM steering data.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&amp;family=Inter:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="#f2f4f6" stroke-width="2"/><circle cx="16.5" cy="6.4" r="1.9" fill="#f2f4f6"/><circle cx="20.5" cy="9.3" r="1.9" fill="#f2f4f6"/><circle cx="22.0" cy="14.0" r="1.9" fill="#f2f4f6"/><circle cx="20.5" cy="18.7" r="1.9" fill="#e8251a"/><circle cx="16.5" cy="21.6" r="1.9" fill="#e8251a"/><circle cx="11.5" cy="21.6" r="1.9" fill="#e8251a"/><circle cx="7.5" cy="18.7" r="1.9" fill="#e8251a"/><circle cx="6.0" cy="14.0" r="1.9" fill="#f2f4f6"/><circle cx="7.5" cy="9.3" r="1.9" fill="#f2f4f6"/><circle cx="11.5" cy="6.4" r="1.9" fill="#f2f4f6"/></svg>TBMNav</a><nav class="nav" aria-label="Main"><a href="data.html" aria-current="page">Data</a><a href="hyperpilot.html">HyperPilot</a><a href="applications.html">Applications</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main>
+<section class="band steel">
+<div class="wrap">
+<h1>What the data contains</h1>
+<p class="lede">Time-stamped steering records from more than 40 shield tunnels, with the configuration and planned alignment of each tunnel. The fields below are those recorded by HyperPilot's steering module.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap cols wide">
+<div>
+<h2>Every record</h2>
+<p>One record every 5 to 10 seconds while the machine advanced, grouped by the lining ring being built.</p>
+<div class="tbl">
+<table class="stack">
+<thead><tr><th>Group</th><th>Field</th><th>Unit</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td data-l="Group">Index</td><td data-l="Field">Timestamp</td><td data-l="Unit">date, time</td><td data-l="Notes">Every 5 to 10 s</td></tr>
+<tr><td data-l="Group">Index</td><td data-l="Field">Ring (segment) number</td><td data-l="Unit">count</td><td data-l="Notes">Lining ring under construction</td></tr>
+<tr><td data-l="Group">State</td><td data-l="Field">Position X, Y, Z</td><td data-l="Unit">mm</td><td data-l="Notes">Gyro or laser guidance, calibrated by periodic manual surveys</td></tr>
+<tr><td data-l="Group">State</td><td data-l="Field">Yaw, pitch, roll</td><td data-l="Unit">degrees</td><td data-l="Notes">Machine attitude</td></tr>
+<tr><td data-l="Group">State</td><td data-l="Field">Ram stroke, left and right</td><td data-l="Unit">mm</td><td data-l="Notes">Jack extension on each side</td></tr>
+<tr><td data-l="Group">State</td><td data-l="Field">Ram speed</td><td data-l="Unit">mm/min</td><td data-l="Notes">Rate of advance</td></tr>
+<tr><td data-l="Group">State</td><td data-l="Field">Total thrust</td><td data-l="Unit">as recorded</td><td data-l="Notes">Units documented per tunnel</td></tr>
+<tr><td data-l="Group">Action</td><td data-l="Field">Jack pattern, applied</td><td data-l="Unit">ON/OFF per jack</td><td data-l="Notes">4 to 32 jacks, depending on the machine</td></tr>
+<tr><td data-l="Group">Action</td><td data-l="Field">Jack pattern, suggested</td><td data-l="Unit">ON/OFF per jack</td><td data-l="Notes">HyperPilot's recommendation</td></tr>
+<tr><td data-l="Group">Action</td><td data-l="Field">Operating mode</td><td data-l="Unit">category</td><td data-l="Notes">Manual, sub-automatic or automatic</td></tr>
+<tr><td data-l="Group">Action</td><td data-l="Field">Target attitude</td><td data-l="Unit">degrees</td><td data-l="Notes">Yaw and pitch dialled in by the operator in sub-automatic mode</td></tr>
+<tr><td data-l="Group">Action</td><td data-l="Field">Copy cutter extension</td><td data-l="Unit">as recorded</td><td data-l="Notes">Articulated shields only</td></tr>
+<tr><td data-l="Group">Outcome</td><td data-l="Field">Deviation from plan, horizontal</td><td data-l="Unit">mm</td><td data-l="Notes">Against the planned alignment</td></tr>
+<tr><td data-l="Group">Outcome</td><td data-l="Field">Deviation from plan, vertical</td><td data-l="Unit">mm</td><td data-l="Notes">Against the planned grade</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<figure class="stick">
+<img class="shot" src="img/dig-status.png" width="548" height="453" alt="HyperPilot dig status screen with applied and suggested jack dials and deviation traces">
+<figcaption>HyperPilot's dig status screen. The dials show the applied and suggested jack patterns for ring 396; the traces show horizontal (XY) and vertical (Z) deviation from the plan in mm.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band steel">
+<div class="wrap cols">
+<div>
+<h2>Each tunnel's configuration</h2>
+<p>Entered on HyperPilot's setup worksheets at the start of each tunnel and delivered as metadata with its records.</p>
+<ul>
+<li><b>Tunnel:</b> diameter, horizontal and vertical planned alignment, soil conditions, segment lining details.</li>
+<li><b>Machine:</b> shield type (EPB or slurry), number of jacks and their angular positions, maximum thrust per jack, articulation settings where fitted.</li>
+<li><b>Sensors:</b> rated error for X and Y, Z, yaw and pitch.</li>
+<li><b>Convergence:</b> how quickly the controller was set to return to the line on straights and on arcs.</li>
+<li><b>Project:</b> site name, year completed, tunnel length.</li>
+</ul>
+</div>
+<div>
+<h2>Sensor precision</h2>
+<div class="tbl">
+<table>
+<thead><tr><th>Quantity</th><th class="n">Integrated error</th><th class="n">Point-to-point</th></tr></thead>
+<tbody>
+<tr><td>X, Y</td><td class="n">±5 mm</td><td class="n">±0.3 mm</td></tr>
+<tr><td>Z</td><td class="n">±10 mm</td><td class="n">±0.3 mm</td></tr>
+<tr><td>Ram stroke, left and right</td><td class="n">±1 mm</td><td class="n">±1 mm</td></tr>
+<tr><td>Yaw, pitch</td><td class="n">±0.015°</td><td class="n">±0.01°</td></tr>
+<tr><td>Roll</td><td class="n">±0.2°</td><td class="n">±0.1°</td></tr>
+<tr><td>Ram speed</td><td class="n">n/a</td><td class="n">±1 mm/min</td></tr>
+<tr><td>Total thrust</td><td class="n">n/a</td><td class="n">±2%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">The input precision HyperPilot required. Instruments varied by site. Implausible readings, such as a 20 mm jump in X within 5 seconds, were rejected in real time.</p>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>25 documented tunnels, 1991 to 1995</h2>
+<p>These tunnels are listed in 1995 HyperShield product literature. Later tunnels bring the total to more than 40; a full inventory is available on request.</p>
+<p><span class="key"><i></i>EPB shield</span><span class="key"><i class="sl"></i>Slurry shield</span></p>
+<div class="tbl">
+<table>
+<thead><tr><th>Site</th><th class="n">Completed</th><th class="n">Diameter (m)</th><th class="n">Length (m)</th><th>Shield</th><th class="barcell">Length</th></tr></thead>
+<tbody>
+<tr><td>Miho</td><td class="n">1991</td><td class="n">2.28</td><td class="n">855</td><td>Slurry</td><td class="barcell"><div class="bar sl" style="width:37.7%"></div></td></tr><tr><td>Amagasaki</td><td class="n">1991</td><td class="n">3.49</td><td class="n">1,389</td><td>EPB</td><td class="barcell"><div class="bar" style="width:61.2%"></div></td></tr><tr><td>Shingashi</td><td class="n">1991</td><td class="n">4.93</td><td class="n">510</td><td>EPB</td><td class="barcell"><div class="bar" style="width:22.5%"></div></td></tr><tr><td>Tenri</td><td class="n">1992</td><td class="n">1.83</td><td class="n">1,449</td><td>EPB</td><td class="barcell"><div class="bar" style="width:63.8%"></div></td></tr><tr><td>Aizumagawa</td><td class="n">1992</td><td class="n">2.48</td><td class="n">1,334</td><td>EPB</td><td class="barcell"><div class="bar" style="width:58.8%"></div></td></tr><tr><td>H. Yokegawa</td><td class="n">1992</td><td class="n">2.49</td><td class="n">628</td><td>EPB</td><td class="barcell"><div class="bar" style="width:27.7%"></div></td></tr><tr><td>Masuo</td><td class="n">1992</td><td class="n">3.28</td><td class="n">1,046</td><td>EPB</td><td class="barcell"><div class="bar" style="width:46.1%"></div></td></tr><tr><td>Ichinoe</td><td class="n">1992</td><td class="n">3.53</td><td class="n">1,651</td><td>Slurry</td><td class="barcell"><div class="bar sl" style="width:72.7%"></div></td></tr><tr><td>Toyotomi</td><td class="n">1992</td><td class="n">4.48</td><td class="n">2,270</td><td>Slurry</td><td class="barcell"><div class="bar sl" style="width:100.0%"></div></td></tr><tr><td>Jounan No. 1</td><td class="n">1993</td><td class="n">2.13</td><td class="n">1,932</td><td>Slurry</td><td class="barcell"><div class="bar sl" style="width:85.1%"></div></td></tr><tr><td>Jounan No. 2</td><td class="n">1993</td><td class="n">2.13</td><td class="n">1,565</td><td>Slurry</td><td class="barcell"><div class="bar sl" style="width:68.9%"></div></td></tr><tr><td>Hiratsuka</td><td class="n">1993</td><td class="n">2.48</td><td class="n">829</td><td>Slurry</td><td class="barcell"><div class="bar sl" style="width:36.5%"></div></td></tr><tr><td>Hakusan</td><td class="n">1994</td><td class="n">1.93</td><td class="n">905</td><td>EPB</td><td class="barcell"><div class="bar" style="width:39.9%"></div></td></tr><tr><td>Sashiogi</td><td class="n">1994</td><td class="n">2.13</td><td class="n">682</td><td>Slurry</td><td class="barcell"><div class="bar sl" style="width:30.0%"></div></td></tr><tr><td>Asukagawa</td><td class="n">1994</td><td class="n">2.14</td><td class="n">1,379</td><td>EPB</td><td class="barcell"><div class="bar" style="width:60.7%"></div></td></tr><tr><td>M. Senjuu</td><td class="n">1994</td><td class="n">2.54</td><td class="n">1,817</td><td>EPB</td><td class="barcell"><div class="bar" style="width:80.0%"></div></td></tr><tr><td>Takari</td><td class="n">1994</td><td class="n">2.68</td><td class="n">1,297</td><td>EPB</td><td class="barcell"><div class="bar" style="width:57.1%"></div></td></tr><tr><td>Toyosaka</td><td class="n">1994</td><td class="n">2.68</td><td class="n">750</td><td>EPB</td><td class="barcell"><div class="bar" style="width:33.0%"></div></td></tr><tr><td>Tokorozawa</td><td class="n">1994</td><td class="n">3.48</td><td class="n">758</td><td>EPB</td><td class="barcell"><div class="bar" style="width:33.4%"></div></td></tr><tr><td>N. Yokegawa</td><td class="n">1995</td><td class="n">1.93</td><td class="n">1,291</td><td>EPB</td><td class="barcell"><div class="bar" style="width:56.9%"></div></td></tr><tr><td>Kisogawa</td><td class="n">1995</td><td class="n">2.14</td><td class="n">1,336</td><td>EPB</td><td class="barcell"><div class="bar" style="width:58.9%"></div></td></tr><tr><td>Yahagigawa</td><td class="n">1995</td><td class="n">2.88</td><td class="n">1,576</td><td>EPB</td><td class="barcell"><div class="bar" style="width:69.4%"></div></td></tr><tr><td>Kosaka</td><td class="n">1995</td><td class="n">4.45</td><td class="n">1,670</td><td>EPB</td><td class="barcell"><div class="bar" style="width:73.6%"></div></td></tr><tr><td>Kabe</td><td class="n">1995</td><td class="n">4.68</td><td class="n">959</td><td>EPB</td><td class="barcell"><div class="bar" style="width:42.2%"></div></td></tr><tr><td>Nanagousen</td><td class="n">1995</td><td class="n">5.44</td><td class="n">807</td><td>EPB</td><td class="barcell"><div class="bar" style="width:35.6%"></div></td></tr></tbody><tfoot><tr><td>25 tunnels</td><td class="n">1991–95</td><td class="n">1.83–5.44</td><td class="n">30,685</td><td>18 EPB, 7 slurry</td><td class="barcell"></td></tr></tfoot>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band steel">
+<div class="wrap">
+<h2>How it is delivered</h2>
+<div class="ruled three">
+<div><h3>Formats</h3><p>CSV or Parquet, one file per tunnel, with the same column names and units across every site.</p></div>
+<div><h3>Documentation</h3><p>A data dictionary, per-tunnel metadata in JSON, and the planned alignment geometry for each tunnel.</p></div>
+<div><h3>Preparation</h3><p>Converted from the original compressed archives and checked for gaps. Values are kept as recorded.</p></div>
+</div>
+<div class="btns"><a class="btn go" href="licensing.html">Request the evaluation sample</a></div>
+</div>
+</section>
+</main>
+<footer class="band foot"><div class="wrap">
+<div><p><strong>TBMNav</strong></p><p>Historical shield TBM steering data for machine learning, licensed by Harlan Seymour.</p></div>
+<div><p><strong>Contact</strong></p><p>Harlan Seymour, Reno, Nevada</p><p><a href="mailto:hrseymour@gmail.com">hrseymour@gmail.com</a></p><p><a href="tel:+16505331462">+1 650-533-1462</a></p><p><a href="https://www.linkedin.com/in/harlanseymour">LinkedIn</a></p></div>
+<div><p>© 2026 Harlan Seymour.</p><p>Fujita Corporation and project names are used for identification only.</p></div>
+</div></footer>
+</body>
+</html>

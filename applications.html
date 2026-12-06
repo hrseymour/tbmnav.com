@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Applications | TBMNav</title>
+<meta name="description" content="Machine learning uses for shield TBM steering data: imitation learning, offline RL, machine response models, drift forecasting and benchmarking.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&amp;family=Inter:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="#f2f4f6" stroke-width="2"/><circle cx="16.5" cy="6.4" r="1.9" fill="#f2f4f6"/><circle cx="20.5" cy="9.3" r="1.9" fill="#f2f4f6"/><circle cx="22.0" cy="14.0" r="1.9" fill="#f2f4f6"/><circle cx="20.5" cy="18.7" r="1.9" fill="#e8251a"/><circle cx="16.5" cy="21.6" r="1.9" fill="#e8251a"/><circle cx="11.5" cy="21.6" r="1.9" fill="#e8251a"/><circle cx="7.5" cy="18.7" r="1.9" fill="#e8251a"/><circle cx="6.0" cy="14.0" r="1.9" fill="#f2f4f6"/><circle cx="7.5" cy="9.3" r="1.9" fill="#f2f4f6"/><circle cx="11.5" cy="6.4" r="1.9" fill="#f2f4f6"/></svg>TBMNav</a><nav class="nav" aria-label="Main"><a href="data.html">Data</a><a href="hyperpilot.html">HyperPilot</a><a href="applications.html" aria-current="page">Applications</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main>
+<section class="band steel">
+<div class="wrap">
+<h1>What you can build with it</h1>
+<p class="lede">Sequences of machine state, steering decision and result, logged across more than 40 tunnels, support several kinds of models for automated tunnelling.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap ruled three uses">
+<div><h3>Steering policy by imitation</h3><p>Train a model to choose jack patterns from the machine's state, with a controller that held ±10 mm on straight runs as the teacher.</p><small>Uses: state, applied jack pattern, mode</small></div>
+<div><h3>Offline reinforcement learning</h3><p>State, action and next-state sequences with deviation as a ready-made reward signal, for learning and testing policies without risking a machine.</p><small>Uses: complete record sequences</small></div>
+<div><h3>Machine response models</h3><p>Learn how attitude and position respond to a given jack pattern across diameters, shield types and ground, to calibrate a TBM simulator or digital twin.</p><small>Uses: jack pattern, attitude, position, configuration</small></div>
+<div><h3>Drift forecasting</h3><p>Predict deviation several rings ahead, and flag when a machine stops responding to its steering.</p><small>Uses: deviation history, ram strokes, thrust</small></div>
+<div><h3>Operator assistance</h3><p>Compare operator choices with HyperPilot's suggestions in manual-mode stretches to build advisory tools for human-steered machines.</p><small>Uses: applied and suggested patterns, mode</small></div>
+<div><h3>Controller benchmarking</h3><p>Replay whole tunnels and score a new controller's decisions against a proven one, ring by ring.</p><small>Uses: full tunnels with planned alignment</small></div>
+</div>
+</section>
+
+<section class="band steel">
+<div class="wrap cols">
+<div>
+<h2>Who it's for</h2>
+<ul>
+<li>Teams building autonomous or remotely operated TBMs</li>
+<li>TBM manufacturers adding guidance and automation</li>
+<li>Tunnelling contractors and their engineering groups</li>
+<li>University and industry research on AI in underground construction</li>
+</ul>
+<div class="btns"><a class="btn go" href="licensing.html">Request the evaluation sample</a></div>
+</div>
+<div>
+<h2>Know the limits</h2>
+<div class="callout">
+<p>Soft-ground shield tunnels in Japan, 1.83 to 5.44 m in diameter in the documented set, recorded with 1990s instruments every 5 to 10 seconds.</p>
+<p>Steering fields only: no cutterhead torque, face pressure or borehole logs. Ground is described by each tunnel's configured soil conditions.</p>
+<p>Modern machines differ in jack count and sensors, so transfer to them needs care. The evaluation sample lets you check fit first.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="band foot"><div class="wrap">
+<div><p><strong>TBMNav</strong></p><p>Historical shield TBM steering data for machine learning, licensed by Harlan Seymour.</p></div>
+<div><p><strong>Contact</strong></p><p>Harlan Seymour, Reno, Nevada</p><p><a href="mailto:hrseymour@gmail.com">hrseymour@gmail.com</a></p><p><a href="tel:+16505331462">+1 650-533-1462</a></p><p><a href="https://www.linkedin.com/in/harlanseymour">LinkedIn</a></p></div>
+<div><p>© 2026 Harlan Seymour.</p><p>Fujita Corporation and project names are used for identification only.</p></div>
+</div></footer>
+</body>
+</html>
